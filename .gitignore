@@ -1,0 +1,11 @@
+# Dependency directories
+node_modules/
+
+# dotenv environment variable files
+.env
+.env.*
+!.env.example
+
+# Development mode  << The comment was made to show work details. >>
+# templates/
+# plopfile.js
