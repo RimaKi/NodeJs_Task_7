@@ -87,6 +87,23 @@ class MoviesController {
             throw new Error(error);
         }
     }
+
+    static async getByGenre(req, res, next) {
+        try {
+        const { genreId } = req.params;
+        const genreExists = await Genre.findById(genreId);
+        if (!genreExists) return res.status(404).json({success: false, message: 'Genre not found' });
+
+        const movies = await Movie.find({ genre: genreId }).populate('genre');
+        res.status(200).json({ 
+            success: true, 
+            data: movies 
+        });
+        } catch (error) {
+            console.error('Error in genreController.update:', error);
+            throw new Error(error);
+        }
+  }
 }
 
 module.exports = MoviesController;

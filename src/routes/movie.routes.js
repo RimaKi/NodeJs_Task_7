@@ -13,4 +13,6 @@ router.put('/:id', ensureMovieExists, MoviesController.update);
 
 router.delete('/:id', ensureMovieExists, MoviesController.remove);
 
+router.get('/genre/:genreId', MoviesController.getByGenre);
+
 module.exports = router;
