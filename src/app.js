@@ -8,8 +8,8 @@ const mongoose = require("mongoose");
 const morgan = require("morgan");
 app.use(morgan('dev'));
 
-app.use("api/genres",require("./src/routes/genre.routes.js"));
-app.use("api/movies",require("./src/routes/movie.routes.js"));
+app.use("api/genres",require("./routes/genre.routes.js"));
+app.use("api/movies",require("./routes/movie.routes.js"));
 
 
 const PORT = process.env.PORT;
