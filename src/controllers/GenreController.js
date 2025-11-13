@@ -1,58 +1,89 @@
+const Genre = require('../models/Genre');
+
 class GenreController {
-    async getAll(req, res) {
-        try {
-            // TODO: Implement get all logic
-            res.json({ success: true, data: [] });
-        } catch (error) {
-            console.error('Error in genreController.getAll:', error);
-            res.status(500).json({ success: false, error: 'Internal server error' });
-        }
+  static async getAll(req, res) {
+    try {
+      const genres = await Genre.find().sort({ name: 1 });
+      res.json({
+        success: true,
+        data: genres,
+      });
+    } catch (error) {
+      console.error('Error in genreController.getAll:', error);
+      throw new Error(error);
     }
+  }
 
-    async getById(req, res) {
-        try {
-            const { id } = req.params;
-            // TODO: Implement get by ID logic
-            res.json({ success: true, data: { id } });
-        } catch (error) {
-            console.error('Error in genreController.getById:', error);
-            res.status(500).json({ success: false, error: 'Internal server error' });
-        }
+  static async getById(req, res) {
+    try {
+      const genre = req.data;
+      res.json({
+        success: true,
+        data: genre,
+      });
+    } catch (error) {
+      console.error('Error in genreController.getById:', error);
+      throw new Error(error);
     }
+  }
 
-    async create(req, res) {
-        try {
-            const data = req.body;
-            // TODO: Implement create logic
-            res.status(201).json({ success: true, data });
-        } catch (error) {
-            console.error('Error in genreController.create:', error);
-            res.status(500).json({ success: false, error: 'Internal server error' });
-        }
-    }
+  static async create(req, res) {
+    try {
+      const { name, description } = req.body;
+      if (!name || typeof name != 'string') {
+        res.json({ success: false, message: 'Invalid name' });
+      }
+      if (!description || typeof description != 'string') {
+        res.json({ success: false, message: 'Invalid description' });
+      }
+      const genre = await Genre.create({ name, description });
 
-    async update(req, res) {
-        try {
-            const { id } = req.params;
-            const data = req.body;
-            // TODO: Implement update logic
-            res.json({ success: true, data: { id, ...data } });
-        } catch (error) {
-            console.error('Error in genreController.update:', error);
-            res.status(500).json({ success: false, error: 'Internal server error' });
-        }
+      res.status(201).json({ success: true, data: genre });
+    } catch (error) {
+      console.error('Error in genreController.create:', error);
+      throw new Error(error);
     }
+  }
 
-    async delete(req, res) {
-        try {
-            const { id } = req.params;
-            // TODO: Implement delete logic
-            res.json({ success: true, message: 'Deleted successfully' });
-        } catch (error) {
-            console.error('Error in genreController.delete:', error);
-            res.status(500).json({ success: false, error: 'Internal server error' });
-        }
+  static async update(req, res) {
+    try {
+      const { name, description } = req.body;
+      const { id } = req.params;
+
+      if (!name || typeof name != 'string') {
+        res.json({ success: false, message: 'Invalid name' });
+      }
+      if (!description || typeof description != 'string') {
+        res.json({ success: false, message: 'Invalid description' });
+      }
+      const genre = await Genre.findByIdAndUpdate(
+        { _id: id },
+        { name, description },
+        { new: true }
+      );
+      res.json({
+        success: true,
+        data: genre,
+      });
+    } catch (error) {
+      console.error('Error in genreController.update:', error);
+      throw new Error(error);
     }
+  }
+
+  static async remove(req, res) {
+    try {
+      const { id } = req.params;
+      Genre.findByIdAndDelete(id, { new: true });
+      res.json({
+        success: true,
+        message: 'Deleted successfully'
+      });
+    } catch (error) {
+      console.error('Error in genreController.delete:', error);
+      throw new Error(error);
+    }
+  }
 }
 
 module.exports = GenreController;

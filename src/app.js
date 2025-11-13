@@ -5,14 +5,27 @@ const app = express();
 
 const mongoose = require("mongoose");
 
+app.use(express.json());
+
 const morgan = require("morgan");
 app.use(morgan('dev'));
 
-const logMiddleware = require("./middlewares/log.middleware.js")
+const logMiddleware = require("./middlewares/log.middleware.js");
+const { default: errorHandler } = require("./middlewares/errorHandler.middleware.js");
 app.use(logMiddleware);
 
-app.use("api/genres",require("./routes/genre.routes.js"));
-app.use("api/movies",require("./routes/movie.routes.js"));
+app.use("/api/genres",require("./routes/genre.routes.js"));
+// app.use("/api/movies",require("./routes/movie.routes.js"));
+
+
+
+// error handler
+app.use(errorHandler);
+
+// Not found handler
+app.use((req, res) => {
+  res.status(404).json({ success: false, error: 'Route not found' });
+});
 
 
 const PORT = process.env.PORT;
