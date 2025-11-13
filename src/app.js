@@ -15,7 +15,7 @@ const { default: errorHandler } = require("./middlewares/errorHandler.middleware
 app.use(logMiddleware);
 
 app.use("/api/genres",require("./routes/genre.routes.js"));
-// app.use("/api/movies",require("./routes/movie.routes.js"));
+app.use("/api/movies",require("./routes/movie.routes.js"));
 
 
 

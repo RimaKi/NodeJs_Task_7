@@ -74,7 +74,7 @@ class GenreController {
   static async remove(req, res) {
     try {
       const { id } = req.params;
-      Genre.findByIdAndDelete(id, { new: true });
+      await Genre.findByIdAndDelete(id, { new: true });
       res.json({
         success: true,
         message: 'Deleted successfully'

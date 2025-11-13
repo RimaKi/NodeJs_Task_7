@@ -17,6 +17,10 @@ const Genre = mongoose.model(
                 trim: true,
                 maxlength: [500, 'Description must be less than 500 characters'],
             },
+            movies: [{
+                        type: mongoose.Schema.Types.ObjectId,
+                        ref: 'Movie'
+            }],
         },
         { timestamps: true }
     )
