@@ -8,6 +8,9 @@ const mongoose = require("mongoose");
 const morgan = require("morgan");
 app.use(morgan('dev'));
 
+const logMiddleware = require("./middlewares/log.middleware.js")
+app.use(logMiddleware);
+
 app.use("api/genres",require("./routes/genre.routes.js"));
 app.use("api/movies",require("./routes/movie.routes.js"));
 
